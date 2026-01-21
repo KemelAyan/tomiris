@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Item {
     private String name;
     private double price;
@@ -7,23 +9,25 @@ public class Item {
         this.price = price;
     }
 
-    public String getName() {
-        return name;
+    public String getName() { return name; }
+    public double getPrice() { return price; }
+
+    @Override
+    public String toString() {
+        return "Item{name='" + name + "', price=" + price + "}";
     }
 
-    public void setName(String name) {
-        this.name = name;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Item)) return false;
+        Item item = (Item) o;
+        return Double.compare(item.price, price) == 0 &&
+                Objects.equals(name, item.name);
     }
 
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public void printInfo() {
-        System.out.println("Item: " + name + ", Price: " + price);
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, price);
     }
 }
