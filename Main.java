@@ -1,41 +1,93 @@
 import java.util.*;
+import java.util.Scanner;
 
 class Main {
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner in = new Scanner(System.in);
+        while(true) {
+            System.out.println("Welcome Online Shopping System");
+            System.out.println("What service do you need?");
+            System.out.println("1.add Customer\n" +
+                    "2.add item\n" +
+                    "3.add order\n" +
+                    "4.sorting tables\n" +
+                    "5.delete items in table");
+            int a=in.nextInt();
+            in.nextLine();
+            if (a == 1) {
+                System.out.print("Enter name: ");
+                String name = in.nextLine();
 
-        Item item1 = new Item("Headphones", 15000);
-        Item item2 = new Item("Keyboard", 12000);
+                System.out.print("Enter email: ");
+                String email = in.nextLine();
 
-        Customer customer = new Customer("Amina", "amina@gmail.com");
+                System.out.print("Enter phone: ");
+                String phone = in.nextLine();
 
-        ArrayList<Order> orders = new ArrayList<>();
-        orders.add(new Order(1, customer, item1, 2));
-        orders.add(new Order(2, customer, item2, 1));
+                CustomerDAO.saveCustomer(name, email, phone);
 
-        System.out.println("Filtered orders:");
-        for (Order o : orders) {
-            if (o.getTotalPrice() > 13000) {
-                System.out.println(o);
+                System.out.println("Data saved to database oop_db");
             }
-        }
+            if (a == 2) {
+                System.out.print("Enter item name: ");
+                String itemName = in.nextLine();
 
-        System.out.print("Enter order ID to search: ");
-        int id = scanner.nextInt();
+                System.out.print("Enter item price: ");
+                double price = in.nextDouble();
 
-        for (Order o : orders) {
-            if (o.equals(new Order(id, null, null, 0))) {
-                System.out.println("Found: " + o);
+                ItemDAO.saveItem(itemName, price);
+
+                System.out.println("Item saved to database oop_db");
             }
-        }
+            if (a == 3) {
+                System.out.println("Order ID:");
+                int id=in.nextInt();
+                in.nextLine();
+                System.out.println("Customer name:");
+                String customer=in.nextLine();
+                System.out.println("Item name:");
+                String itemname=in.nextLine();
+                System.out.print("Enter quantity: ");
+                int quantity = in.nextInt();
+                OrderDAO.saveOrder(customer,itemname,quantity);
+                System.out.println("Order saved to database oop_db");
+            }
+            if(a==4){
+                System.out.println("Sorting tables:1.Item by Price 2.Customer by Name 3.Order by Quantity");
+                int b=in.nextInt();
+                in.nextLine();
+                if(b==1){
+                    ItemDAO.sortItemsByPrice();
+                }if(b==2){
+                    CustomerDAO.sortCustomersByName();
+                }if(b==3){
+                    OrderDAO.sortOrdersByQuantity();
+                }else{
+                    System.out.println("Incorrect");
+                }
+            }
+            if (a == 5) {
+                System.out.println("Delete: 1.Item 2.Customer 3.Order");
+                int d = in.nextInt();
 
-        orders.sort(Comparator.comparingDouble(Order::getTotalPrice));
+                System.out.print("Enter ID to delete: ");
+                int id = in.nextInt();
 
-        System.out.println("Sorted orders:");
-        for (Order o : orders) {
-            System.out.println(o);
+                if (d == 1) {
+                    ItemDAO.deleteItemById(id);
+                } else if (d == 2) {
+                    CustomerDAO.deleteCustomerById(id);
+                } else if (d == 3) {
+                    OrderDAO.deleteOrderById(id);
+                } else {
+                    System.out.println("Incorrect choice");
+                }
+            }
+
         }
     }
+
 }
+
 
